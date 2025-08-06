@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../SHUSHI/PICS/Untitled-1.jpg">
+    <title>NyumbaHub</title>
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.php" class="logo">Nyumba<span>Hub</span></a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.php">HOME</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </nav>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Nyumba<span>Hub</span></h1>
+                <p>Connecting landlords and tenants across Dar es Salaam</p>
+                <a href="login.html" class="cta-button">Join NyumbaHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About NyumbaHub</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>At NyumbaHub, our mission is to transform the rental experience in Dar es Salaam by creating a transparent, efficient, and trustworthy platform that connects property owners with quality tenants.</p>
+                    <p>We are committed to simplifying the property rental process and helping Tanzanians find their perfect homes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add this section after the About section and before the Stats section -->
+<section class="benefits">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose NyumbaHub?</h2>
+            <p>We're revolutionizing the rental experience in Dar es Salaam with these key benefits</p>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Connect Directly</h3>
+                <ul>
+                    <li>No middlemen or agents</li>
+                    <li>Interact directly with landlords</li>
+                    <li>Better rates and transparent communication</li>
+                </ul>
+            </div>
+            
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <h3>Personalized Experience</h3>
+                <ul>
+                    <li>Find properties matching your needs</li>
+                    <li>Advanced filtering options</li>
+                </ul>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Save Time</h3>
+                <ul>
+                    <li>Quick search and filter</li>
+                    <li>Contact landlords in one platform</li>
+                    <li>Saves you valuable time</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section -->
+    <!--<section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" id="properties-count">0</div>
+                    <div class="stat-text">Properties Listed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="landlords-count">0</div>
+                    <div class="stat-text">Landlords Registered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="tenants-count">0</div>
+                    <div class="stat-text">Happy Tenants</div>
+                </div>
+            </div>
+        </div>
+    </section>       !-->
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo">Nyumba<span>Hub</span></a>
+                
+                <div class="footer-links">
+                    <a href="index.php">Shop</a>
+                    <a href="About.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+                
+                <p>&copy; 2025 NyumbaHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Counter animation for stats
+        /*function animateCounters() {
+            const propertiesCount = document.getElementById('properties-count');
+            const landlordsCount = document.getElementById('landlords-count');
+            const tenantsCount = document.getElementById('tenants-count');
+            
+            const targetValues = {
+                properties: 500,
+                landlords: 300,
+                tenants: 1200
+            };
+            
+            const duration = 2000; // Animation duration in ms
+            const interval = 20; // Update interval in ms
+            const steps = duration / interval;
+            
+            const incrementProperties = targetValues.properties / steps;
+            const incrementLandlords = targetValues.landlords / steps;
+            const incrementTenants = targetValues.tenants / steps;
+            
+            let currentProperties = 0;
+            let currentLandlords = 0;
+            let currentTenants = 0;
+            
+            const counterInterval = setInterval(() => {
+                currentProperties += incrementProperties;
+                currentLandlords += incrementLandlords;
+                currentTenants += incrementTenants;
+                
+                propertiesCount.textContent = Math.floor(currentProperties) + '+';
+                landlordsCount.textContent = Math.floor(currentLandlords) + '+';
+                tenantsCount.textContent = Math.floor(currentTenants) + '+';
+                
+                if (currentProperties >= targetValues.properties && 
+                    currentLandlords >= targetValues.landlords && 
+                    currentTenants >= targetValues.tenants) {
+                    clearInterval(counterInterval);
+                    
+                    propertiesCount.textContent = targetValues.properties + '+';
+                    landlordsCount.textContent = targetValues.landlords + '+';
+                    tenantsCount.textContent = targetValues.tenants + '+';
+                }
+            }, interval);
+        }
+        
+        // Run the animation when the stats section comes into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.stats'));*/
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

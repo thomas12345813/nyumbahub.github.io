@@ -1,0 +1,732 @@
+:root {
+   --primary-color: #000000;
+   --secondary-color: #ff6600;
+   --accent-color: #3498db;
+   --light-color: #ecf0f1;
+   --dark-color: #2c3e50;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Arial', sans-serif;
+}
+
+body {
+color: var(--primary-color);
+padding-top: 60px; 
+}
+
+/* === Header & Navigation === */
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+background-color: var(--primary-color);
+position: fixed; 
+top: 0; 
+z-index: 100;
+flex-direction: column;
+padding: 10px;
+}
+
+   /* ===  Navigation Styles === */
+   nav {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       background: var(--primary-color);
+       padding: 10px 0;
+     align-items: center;
+   }
+
+   nav a {
+       color: white;
+       text-decoration: none;
+       font-size: 18px;
+       margin: 0 20px;
+       padding: 10px;
+       transition: 0.3s;
+       font-family: 'Times New Roman', Times, serif;
+       margin-right: 8px;
+       display: flex; 
+       align-items: center; 
+       margin: 5px 0;
+       padding: 8px;
+   }
+
+   /* Specifically target the login link */
+   nav a.reg {
+       display: flex;
+       align-items: center;
+       gap: 5px; 
+   }
+
+   /* Style for the material icon */
+   nav a .material-symbols-outlined {
+       font-size: 20px; 
+       display: inline-flex; 
+       vertical-align: middle;
+   }
+
+   nav a:hover {
+       color: var(--secondary-color);
+   }
+
+   .logo {
+       font-size: 1.8rem;
+       font-weight: bold;
+       color: white;
+       text-decoration: none;
+       padding-left: 15px;
+   }
+   
+   .logo span {
+       color: var(--secondary-color);
+   }
+   
+   
+   
+   /* === Hero Section with Slideshow === */
+   .hero-section {
+       position: relative;
+       height: 70vh;
+       width: 100%;
+       overflow: hidden;
+   }
+
+   .slideshow {
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       z-index: 1;
+       overflow: hidden;           /* Ensure no overflow */
+       border-radius: 10px;        /* Optional: rounded corners */
+   }
+
+   .slide {
+       position: absolute;
+       width: 100%;
+       height: 100%;
+       background-size: cover;     /* Ensures image covers the area */
+       background-position: center center; /* Center the image */
+       background-repeat: no-repeat;
+       opacity: 0;
+       transition: opacity 1s ease-in-out;
+   }
+
+   .slide.active {
+       opacity: 1;
+   }
+
+   .hero-content {
+       position: relative;
+       z-index: 2;
+       display: flex;
+       justify-content: space-around;
+       align-items: center;
+       height: 100%;
+       padding: 0 50px;
+       background: rgba(0, 0, 0, 0.4);
+   }
+
+   .search-box {
+       background: rgba(255, 252, 252, 0.285);
+       border-radius: 12px;
+       padding: 30px;
+       width: 500px;
+       backdrop-filter: blur(2px);
+       border: 1px solid rgba(255, 255, 255, 0.2);
+       text-align: center;
+       transition: transform 0.2s ease-in-out;
+   }
+
+
+ /* Search Filter Styles */
+#search-filter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#filter-district {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    color: var(--dark-color);
+    min-width: 200px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#filter-district:hover {
+    border-color: var(--primary-color);
+}
+
+#filter-district:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.3);
+}
+
+#searching {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#searching:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #search-filter {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    #filter-district, #searching {
+        width: 100%;
+    }
+}
+
+   /* Slideshow navigation arrows */
+   .slide-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slide-prev {
+    left: 10px;
+}
+
+.slide-next {
+    right: 10px;
+}
+   /* Landlord info styles */
+   .landlord-info {
+    padding: 3px 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    gap: 8px; 
+}
+.landlord-info:hover {
+    text-decoration: underline;
+    color: var(--secondary-color);
+}
+.landlord-info img {
+    width: 32px !important; /* Force size with !important if needed */
+    height: 32px !important;
+    min-width: 32px; /* Prevent shrinking */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff6600; /* Optional subtle border */
+}
+
+.landlord-info span {
+    color: var(--dark-color);
+    font-weight: 500;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+x
+/*  property-footer styles */
+.property-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 10px 10px;
+    width: 100%;
+    display: flex;
+    gap: 4px;
+}
+
+.property-rating {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+/* WhatsApp Popup Styles */
+.whatsapp-popup {
+    display: none;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    min-width: 180px;
+}
+
+.whatsapp-popup a {
+    color: #25D366;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.whatsapp-popup i {
+    font-size: 20px;
+}
+
+.property-actions {
+    position: relative;
+    margin-top: 10px;
+}
+
+   /* === Property Listings === */
+#property-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(253px, 2fr));
+    gap: 20px;
+    padding: 30px;
+    background-color: var(--light-color);
+}
+
+.property-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+    width: 100%;
+    max-width: 280px; 
+    margin: 8px auto;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--dark-color);
+    color: white;
+}
+
+.property-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.property-status.available {
+    background: var(--secondary-color);
+}
+
+.property-status.rented {
+    background: #2ecc71;
+}
+
+.property-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.property-details {
+    padding: 8px 10px;
+    
+}
+
+.property-details p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+.property-details span {
+    margin-right: 10px;
+    display: inline-block; /* Ensures margin is applied properly */
+    color: var(--secondary-color);
+}
+
+.property-details .material-symbols-outlined {
+    margin-right: 8px;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+.property-actions {
+    display: flex;
+    justify-content: center;
+    padding: 0 10px 10px;
+    
+}
+
+.property-actions .btn {
+    width: 150px;
+    padding: 5px;
+    font-size: 0.85rem;
+    align-items: center;
+}
+
+.view-btn {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.3s;
+    width: 180px;
+    align-items: center;
+}
+.view-btn:hover{
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.contact-btn {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.3s;
+    width: 170px;
+}
+.contact-btn:hover{
+     background-color: var(--primary-color);
+     color: var(--light-color);
+}
+.property-slideshow {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+.property-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.property-slide.active {
+    opacity: 1;
+}
+.property-slide img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.unavailable-property {
+    opacity: 0.7;
+    filter: grayscale(50%);
+    position: relative;
+}
+
+.unavailable-property::after {
+    content: "UNAVAILABLE";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 2;
+}
+
+.star {
+    font-size: 1.2em;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.star:hover, .star:hover ~ .star {
+    color: #ffcc00 !important;
+    transform: scale(1.1);
+  
+}
+
+.rating-text {
+    font-size: 0.9em;
+    color: #777;
+    margin-left: 5px;
+    transition: all 0.3s ease;
+}
+
+.property-rating {
+    display: flex;
+    font-size: 25px;
+    align-items: center;
+    gap: 2px;
+}
+
+
+/* Contact modal styles */
+.contact-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+}
+
+.contact-options {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.contact-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.contact-option:hover {
+    background-color: #f0f0f0;
+}
+
+.contact-option i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.whatsapp-option {
+    color: #25D366;
+}
+
+.phone-option {
+    color: #4a6fa5;
+}
+
+.close-modal {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+/* Contact Modal */
+.contact-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    min-height: 100px;
+}
+
+   /* === Buttons === */
+   .btn {
+       display: inline-block;
+       background: var(--secondary-color);
+       color: white;
+       padding: 12px 20px;
+       border-radius: 6px;
+       text-decoration: none;
+       font-size: 16px;
+       margin-top: 10px;
+       transition: 0.3s;
+   }
+
+   .btn:hover {
+       background: transparent;
+       filter: opacity(40%);
+       color: #000000;
+   }
+
+   #searching, .register-btn {
+       background-color: var(--secondary-color);
+       color: #ffffff;
+       border: none;
+       cursor: pointer;
+       width: auto;
+       padding: 12px 25px;
+   }
+
+   #searching:hover, .register-btn:hover {
+       color: var(--primary-color);
+       background-color: rgb(255, 255, 255);
+   }
+
+   /* === Footer === */
+   footer {
+       background: var(--primary-color);
+       padding: 20px;
+       text-align: center;
+   }
+
+   footer p {
+       color: #aaa;
+   }
+
+   /* === Responsive Design === */
+   @media (max-width: 1024px) {
+       .hero-content {
+           flex-direction: column;
+           padding: 20px;
+       }
+       
+       .search-box, .register-box {
+           width: 80%;
+           margin-bottom: 30px;
+       }
+   }
+
+   @media (max-width: 768px) {
+       .search-box, .register-box {
+           width: 95%;
+       }
+   }
+   
+/* Media queries for different screen sizes */
+@media (min-width: 768px) {
+    .hero-content {
+        flex-direction: row;
+    }
+    
+    .search-box, .register-box {
+        width: 48%;
+    }
+    
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    nav {
+        flex-direction: row;
+    }
+    
+    nav a {
+        margin: 0 10px;
+    }
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 480px) {
+    #search-filter {
+        flex-direction: column;
+    }
+    
+    #search-bar, #filter-type, #searching {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+   /* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.pulse {
+    animation: pulse 1.5s infinite;
+}

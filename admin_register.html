@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Dar es Salaam Rental Estate</title>
+    <link rel="stylesheet" href="register.css">
+    <style>
+        /* Keep all original styles */
+        .password-strength {
+            height: 5px;
+            margin: 5px 0;
+            background-color: #eee;
+            width: 100%;
+        }
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+        }
+        .weak { background-color: #ff4d4d; width: 30%; }
+        .medium { background-color: #ffcc00; width: 60%; }
+        .strong { background-color: #00cc66; width: 100%; }
+        .password-requirements {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+        .requirement .icon {
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+        .valid {
+            color: #00cc66;
+        }
+        .invalid {
+            color: #ff4d4d;
+        }
+        .confirm-password-error {
+            color: #ff4d4d;
+            font-size: 0.8em;
+            display: none;
+        }
+        
+        /* New layout styles */
+        .form-columns {
+            display: flex;
+            gap: 20px;
+        }
+        .form-column {
+            flex: 1;
+        }
+        .form-section {
+            margin-bottom: 20px;
+        }
+        .form-section h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+          /* Admin-specific styles */
+        .admin-badge {
+            background-color: #ff6600;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+        
+  
+.password-toggle {
+    position: relative;
+}
+
+.password-toggle input {
+    padding-right: 40px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+}
+
+.toggle-password:hover {
+    color: #666;
+}
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <section id="register-section">
+            <h2>Registration <span class="admin-badge">ADMIN</span></h2>
+            <p class="subtitle">Join NyumbaHub to find your perfect home</p>
+            <nav>
+                <a href="index.php">Home</a>
+            </nav>
+            
+            <form id="registrationForm" action="register.php" method="POST">
+                <div class="form-columns">
+                    <div class="form-column">
+                        <div class="form-section">
+                            <h3>Full Name</h3>
+                            <input type="text" id="first_name" name="first_name" placeholder="First name" required>
+                            <input type="text" id="middle_name" name="middle_name" placeholder="Middle name (optional)" style="margin-top: 8px;">
+                            <input type="text" id="last_name" name="last_name" placeholder="Last name" required style="margin-top: 8px;">
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Email</h3>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                       <div class="form-section">
+    <h3>Password</h3>
+    <div class="password-toggle">
+        <input type="password" id="password" name="password" required oninput="checkPasswordStrength()">
+        <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+    </div>
+    <div class="password-strength">
+        <div id="password-strength-bar" class="password-strength-bar"></div>
+    </div>
+</div>
+                    </div>
+                    
+                    <div class="form-column">
+                     <div class="form-section">
+                            <h3>Phone Number</h3>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+255XXXXXXXXX"
+                                pattern="^\+\d{9,15}$"
+                                title="Phone number must start with + and contain 9-15 digits (e.g. +255712345678)"
+                                required
+                                style="width: 100%;"
+                                oninput="validatePhoneInput()"
+                            >
+                            <div id="phone-error" style="color:#ff4d4d; font-size:0.8em; display:none;">
+                                Please enter a valid phone number starting with +255xxxxxxxxx
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Role</h3>
+                            <select id="role" name="role">
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+<div class="form-section">
+    <h3>Confirm Password</h3>
+    <div class="password-toggle">
+        <input type="password" id="confirm_password" name="confirm_password" required 
+               oninput="checkPasswordMatch()">
+        <span class="toggle-password" onclick="togglePassword('confirm_password')">👁️</span>
+    </div>
+    <div id="confirm-password-error" class="confirm-password-error">
+        Passwords do not match
+    </div>
+</div>
+                    </div>
+                </div>
+                
+                <div class="password-requirements">
+                    <div class="requirement">
+                        <span id="length-icon" class="icon">✘</span>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement">
+                        <span id="uppercase-icon" class="icon">✘</span>
+                        <span>At least 1 uppercase letter</span>
+                    </div>
+                    <div class="requirement">
+                        <span id="lowercase-icon" class="icon">✘</span>
+                        <span>At least 1 lowercase letter</span>
+                    </div>
+                    <div class="requirement">
+                        <span id="number-icon" class="icon">✘</span>
+                        <span>At least 1 number</span>
+                    </div>
+                    <div class="requirement">
+                        <span id="special-icon" class="icon">✘</span>
+                        <span>At least 1 special character</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn">Register</button>
+                <p class="already-have-account">
+                    Already have an account? <a href="login.html">Sign In</a>
+                </p>
+            </form>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 NyumbaHub. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Keep all original JavaScript -->
+    <script>
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('password-strength-bar');
+            const submitBtn = document.getElementById('submit-btn');
+            const requirements = document.querySelector('.password-requirements');
+            
+            // Reset classes
+            strengthBar.className = 'password-strength-bar';
+            
+            // Check requirements
+            const hasLength = password.length >= 8;
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasLowercase = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            // Update icons
+            document.getElementById('length-icon').textContent = hasLength ? '✓' : '✘';
+            document.getElementById('length-icon').className = `icon ${hasLength ? 'valid' : 'invalid'}`;
+            
+            document.getElementById('uppercase-icon').textContent = hasUppercase ? '✓' : '✘';
+            document.getElementById('uppercase-icon').className = `icon ${hasUppercase ? 'valid' : 'invalid'}`;
+            
+            document.getElementById('lowercase-icon').textContent = hasLowercase ? '✓' : '✘';
+            document.getElementById('lowercase-icon').className = `icon ${hasLowercase ? 'valid' : 'invalid'}`;
+            
+            document.getElementById('number-icon').textContent = hasNumber ? '✓' : '✘';
+            document.getElementById('number-icon').className = `icon ${hasNumber ? 'valid' : 'invalid'}`;
+            
+            document.getElementById('special-icon').textContent = hasSpecial ? '✓' : '✘';
+            document.getElementById('special-icon').className = `icon ${hasSpecial ? 'valid' : 'invalid'}`;
+            
+            // Calculate strength
+            let strength = 0;
+            if (hasLength) strength += 1;
+            if (hasUppercase) strength += 1;
+            if (hasLowercase) strength += 1;
+            if (hasNumber) strength += 1;
+            if (hasSpecial) strength += 1;
+            
+            // Update strength bar
+            if (strength <= 2) {
+                strengthBar.classList.add('weak');
+            } else if (strength <= 4) {
+                strengthBar.classList.add('medium');
+            } else {
+                strengthBar.classList.add('strong');
+            }
+            
+            // Enable/disable submit button based on password strength
+            submitBtn.disabled = strength < 5;
+        }
+        
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const errorElement = document.getElementById('confirm-password-error');
+            
+            if (confirmPassword.length > 0 && password !== confirmPassword) {
+                errorElement.style.display = 'block';
+            } else {
+                errorElement.style.display = 'none';
+            }
+        }
+        
+        // Form validation
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const requirements = document.querySelector('.password-requirements');
+            const errorMessage = document.querySelector('.password-error-message');
+            
+            // Check password match
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                document.getElementById('confirm-password-error').style.display = 'block';
+                return;
+            }
+            
+            // Check password strength
+            const hasLength = password.length >= 8;
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasLowercase = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            if (!(hasLength && hasUppercase && hasLowercase && hasNumber && hasSpecial)) {
+                e.preventDefault();
+                requirements.style.display = 'block';
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = 'Password does not meet all requirements. Please check the requirements below.';
+                return;
+            } else {
+                requirements.style.display = 'none';
+                errorMessage.style.display = 'none';
+            }
+        });
+        
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+
+            if (error === 'invalid_phone') {
+                alert('Please enter a valid phone number (9-15 digits without country code)');
+            }
+            
+            if (error === 'email_exists') {
+                alert('This email is already registered. Please use a different email or login.');
+            }
+            
+            if (error === 'registration_failed') {
+                alert('Registration failed. Please try again.');
+            }
+            
+            if (error === 'invalid_email') {
+                alert('Please enter a valid email address.');
+            }
+            
+            if (error === 'invalid_phone') {
+                alert('Please enter a valid phone number (10-15 digits).');
+            }
+            
+            if (error === 'weak_password') {
+                alert('Password does not meet security requirements. Please use a stronger password.');
+            }
+        };
+
+        function togglePassword(fieldId) {
+    const passwordField = document.getElementById(fieldId);
+    const toggleIcon = passwordField.nextElementSibling;
+    
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+        toggleIcon.textContent = "🙈";
+    } else {
+        passwordField.type = "password";
+        toggleIcon.textContent = "👁️";
+    }
+}
+    </script>
+</body>
+</html>

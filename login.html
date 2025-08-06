@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyumbaHub</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome Back</h1>
+        </header>
+
+        <nav>
+            <a href="index.php">Home</a> 
+        </nav>
+
+        <section id="login-section">
+            <form action="login.php" method="POST">
+                <div class="form-group">
+                    <label for="email">Enter your email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <a href="forgot_password.php" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+
+                <p>Don't have an account? <a href="register.html">Create Account</a></p>
+            </form>
+        </section>
+    </div>
+    <script>
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleIcon = passwordField.nextElementSibling;
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.textContent = "🙈";
+            } else {
+                passwordField.type = "password";
+                toggleIcon.textContent = "👁️";
+            }
+        }
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const registration = urlParams.get('registration');
+            
+            if (error === 'invalid') {
+                alert('Invalid email or password. Please try again.');
+            }
+            
+            if (registration === 'success') {
+                alert('Registration successful! Please login with your credentials.');
+            }
+        };
+    </script>
+</body>
+</html>
